@@ -16,7 +16,7 @@ Different types of secrets are supported and exposed to your builds in appropria
 
 ## Installation
 
-The hooks needs to be installed directly in the agent so that secrets can be downloaded before jobs attempt checking out your repository. We are going to assume that buildkite has been installed at `/buildkite`, but this will vary depending on your operating system. Change the instructions accordingly.
+The hooks need to be installed directly in the agent so that secrets can be downloaded before jobs attempt checking out your repository. We are going to assume that buildkite has been installed at `/buildkite`, but this will vary depending on your operating system. Change the instructions accordingly.
 
 The core of the hook is an `s3secrets-helper` binary. This can be built using
 `go build` in the [`s3secrets-helper/`](s3secrets-helper) directory in this
@@ -90,7 +90,7 @@ export secrets_bucket=my-buildkite-secrets
 aws s3 cp --sse aws:kms id_rsa_buildkite "s3://${secrets_bucket}/private_ssh_key"
 ```
 
-Note the `-sse aws:kms`, as without this your secrets will fail to download.
+Note the `--sse aws:kms`, as without this your secrets will fail to download.
 
 ### Git credentials
 
@@ -118,7 +118,7 @@ credentials as needed.
 
 ### Environment variables
 
-Key values pairs can also be uploaded.
+Key-value pairs can also be uploaded.
 
 ```bash
 aws s3 cp --sse aws:kms <(echo "MY_SECRET=blah") "s3://${secrets_bucket}/environment"
